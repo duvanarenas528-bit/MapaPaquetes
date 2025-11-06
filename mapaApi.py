@@ -76,7 +76,7 @@ def matriz_manual(coords):
             except:
                 matriz[i][j] = 1_000_000
             time.sleep(0.5)
-    print("✅ Matriz generada manualmente.")
+    print("Matriz generada manualmente.")
     return matriz
 
 
@@ -126,7 +126,7 @@ def optimizar(lugares, demanda, capacidad, vehiculos):
     modelo.solve(pulp.PULP_CBC_CMD(msg=0, timeLimit=60))
     estado = pulp.LpStatus[modelo.status]
     if estado != 'Optimal':
-        print(f"⚠️ No se encontró solución óptima ({estado})")
+        print(f"No se encontró solución óptima ({estado})")
         return None
 
  
@@ -142,12 +142,12 @@ def optimizar(lugares, demanda, capacidad, vehiculos):
 
 
 def mostrar_rutas(rutas, lugares, total):
-    """Imprime las rutas finales."""
-    print("\n🛣️ RESULTADOS DE RUTAS:")
+    
+    print("RESULTADOS DE RUTAS:")
     for k, tramos in rutas.items():
         if not tramos:
             continue
-        print(f"\nVehículo {k + 1}:")
+        print(f"Vehículo {k + 1}:")
         secuencia = [0]
         actual = 0
         visitados = set()
@@ -178,4 +178,4 @@ if resultado:
     rutas, total = resultado
     mostrar_rutas(rutas, lugares, total)
 else:
-    print("❌ No se pudo calcular una solución válida.")
+    print(" No se pudo calcular una solución válida.")
